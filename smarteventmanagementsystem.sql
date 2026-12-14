@@ -7,7 +7,6 @@ DROP DATABASE IF EXISTS event_management;
 CREATE DATABASE event_management;
 USE event_management;
 
--- MySQL Workbench blocks some UPDATEs by default. Turn that off here.
 SET SQL_SAFE_UPDATES = 0;
 
 
@@ -112,8 +111,6 @@ INSERT INTO events
 ('Business Expo',       '2027-03-12', 3, 1,  800.00,100,100),
 ('Poetry Evening',      '2027-04-05', 2, 3,  250.00, 30, 30);
 
--- Bookings for past events use fixed dates. Recent bookings use
--- CURDATE() so that the "last 7 days" query always returns rows.
 INSERT INTO tickets (event_id, attendee_id, booking_date, status) VALUES
 (1, 1, '2026-09-20',                  'Confirmed'),   -- ticket 1
 (1, 2, '2026-09-22',                  'Confirmed'),   -- 2
@@ -166,15 +163,12 @@ INSERT INTO payments (ticket_id, amount_paid, payment_status, payment_date) VALU
 (23,  300.00, 'Pending', NOW()),
 (24,  200.00, 'Success', NOW() - INTERVAL 1 DAY);
 
--- Seats left = total seats - tickets that are not cancelled
 UPDATE events e
 SET available_seats = total_seats - (
     SELECT COUNT(*) FROM tickets t
     WHERE t.event_id = e.event_id AND t.status <> 'Cancelled'
 );
 
--- A VIEW is a saved query. We reuse it in several reports.
--- Revenue counts only successful payments on tickets that are not cancelled.
 CREATE VIEW event_revenue AS
 SELECT e.event_id,
        e.event_name,
@@ -187,8 +181,6 @@ GROUP BY e.event_id, e.event_name;
 
 -- =====================================================================
 --  1. CRUD OPERATIONS
---  New practice rows are created, changed and deleted, so the sample
---  data above stays the same for the reports.
 -- =====================================================================
 
 -- ---------- CREATE (add) ----------
@@ -346,7 +338,6 @@ FROM events;
 
 -- =====================================================================
 --  6. PRIMARY AND FOREIGN KEY RELATIONSHIPS
---  The rules are defined in PART A. These queries show them working.
 -- =====================================================================
 
 -- 6.1 Payments linked to their tickets, events and attendees
