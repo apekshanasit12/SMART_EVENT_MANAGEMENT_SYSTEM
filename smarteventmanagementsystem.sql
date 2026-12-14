@@ -153,12 +153,6 @@ INSERT INTO payments (ticket_id, amount_paid, payment_status, payment_date) VALU
 (14, 1200.00, 'Pending', NOW() - INTERVAL 3 DAY),
 (15, 1200.00, 'Failed',  NOW() - INTERVAL 1 DAY),
 (16, 2000.00, 'Success', NOW() - INTERVAL 9 DAY),
-(17, 2000.00, 'Success', NOW() - INTERVAL 2 DAY),
-(18, 2500.00, 'Success', NOW() - INTERVAL 8 DAY),
-(19, 2500.00, 'Success', NOW() - INTERVAL 5 DAY),
-(20, 2500.00, 'Success', NOW() - INTERVAL 4 DAY),
-(21, 2500.00, 'Success', NOW() - INTERVAL 2 DAY),
-(22, 2500.00, 'Success', NOW() - INTERVAL 1 DAY),
 (23,  300.00, 'Pending', NOW()),
 (24,  200.00, 'Success', NOW() - INTERVAL 1 DAY);
 
