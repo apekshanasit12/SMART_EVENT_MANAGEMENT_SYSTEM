@@ -1,7 +1,6 @@
 -- =====================================================================
 --  SMART EVENT MANAGEMENT SYSTEM
 --  Database : MySQL 8.0 or newer (needed for window functions)
---  Run the whole file from top to bottom.
 -- =====================================================================
 DROP DATABASE IF EXISTS event_management;
 CREATE DATABASE event_management;
